@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>את מי קיבלתי?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;500;700;900&family=Assistant:wght@300;600;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-gradient-1: #1a1a2e;
+            --bg-gradient-2: #16213e;
+            --accent-primary: #ffd369;
+            --accent-secondary: #ff6b6b;
+            --text-light: #ffffff;
+            --text-dim: #a8b2d1;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --shadow-glow: rgba(255, 211, 105, 0.3);
+        }
+
+        body {
+            font-family: 'Heebo', sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 211, 105, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 107, 107, 0.1) 0%, transparent 50%);
+            animation: rotate 30s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes rotate {
+            100% { transform: rotate(360deg); }
+        }
+
+        .container {
+            max-width: 700px;
+            width: 90%;
+            padding: 3rem 2rem;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-family: 'Assistant', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-dim);
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+            animation: fadeIn 1s ease 0.3s backwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Admin Section Styles */
+        .admin-section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: rgba(255, 211, 105, 0.05);
+            border: 2px solid rgba(255, 211, 105, 0.2);
+            border-radius: 20px;
+            animation: slideDown 0.4s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .admin-header h3 {
+            color: var(--accent-primary);
+            font-size: 1.3rem;
+        }
+
+        .btn-close-admin {
+            background: rgba(255, 107, 107, 0.2);
+            border: none;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .btn-close-admin:hover {
+            background: var(--accent-secondary);
+            transform: rotate(90deg);
+        }
+
+        .admin-access-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 211, 105, 0.2);
+            border: 2px solid rgba(255, 211, 105, 0.3);
+            border-radius: 50%;
+            color: var(--accent-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .admin-access-btn:hover {
+            background: rgba(255, 211, 105, 0.3);
+            transform: scale(1.1);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            color: var(--text-light);
+            font-size: 1.1rem;
+            font-family: 'Heebo', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 20px var(--shadow-glow);
+        }
+
+        input[type="text"]::placeholder {
+            color: var(--text-dim);
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            font-family: 'Heebo', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-add {
+            background: linear-gradient(135deg, var(--accent-primary) 0%, #ffb347 100%);
+            color: var(--bg-gradient-1);
+        }
+
+        .btn-add:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px var(--shadow-glow);
+        }
+
+        .btn-draw {
+            width: 100%;
+            background: linear-gradient(135deg, var(--accent-secondary) 0%, #ee5a6f 100%);
+            color: white;
+            font-size: 1.5rem;
+            padding: 1.5rem;
+            font-weight: 700;
+            margin-top: 2rem;
+        }
+
+        .btn-draw:hover:not(:disabled) {
+            transform: scale(1.02);
+            box-shadow: 0 15px 40px rgba(255, 107, 107, 0.4);
+        }
+
+        .btn-draw:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .names-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            margin-bottom: 1rem;
+            min-height: 60px;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            border: 1px dashed rgba(255, 255, 255, 0.2);
+        }
+
+        .name-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.2rem;
+            background: linear-gradient(135deg, rgba(255, 211, 105, 0.2), rgba(255, 211, 105, 0.1));
+            border: 1px solid rgba(255, 211, 105, 0.3);
+            border-radius: 25px;
+            font-weight: 500;
+            animation: tagAppear 0.4s ease;
+        }
+
+        @keyframes tagAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.8) rotate(-10deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        .remove-btn {
+            background: rgba(255, 107, 107, 0.3);
+            border: none;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .remove-btn:hover {
+            background: var(--accent-secondary);
+            transform: rotate(90deg);
+        }
+
+        .admin-info {
+            text-align: center;
+            color: var(--accent-primary);
+            font-weight: 600;
+            padding: 0.5rem;
+            background: rgba(255, 211, 105, 0.1);
+            border-radius: 10px;
+        }
+
+        .result-section {
+            text-align: center;
+            margin-top: 2rem;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hat-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .winner-display {
+            font-size: 3rem;
+            font-weight: 900;
+            font-family: 'Assistant', sans-serif;
+            background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 2rem 0;
+            animation: winnerReveal 0.8s ease;
+        }
+
+        @keyframes winnerReveal {
+            0% {
+                opacity: 0;
+                transform: scale(0.5) rotate(-10deg);
+            }
+            50% {
+                transform: scale(1.1) rotate(2deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        .drawing-animation {
+            font-size: 1.5rem;
+            color: var(--accent-primary);
+            animation: pulse 0.8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.1); }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--accent-primary);
+            position: absolute;
+            animation: confetti-fall 3s linear;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.5rem; }
+            .subtitle { font-size: 1rem; }
+            .container { padding: 2rem 1.5rem; }
+            .btn-draw { font-size: 1.3rem; }
+            .winner-display { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎩 את מי קיבלתי?</h1>
+        <p class="subtitle">לחצו על הכפתור וגלו את מי קיבלתם!</p>
+
+        <!-- Admin Setup Section (hidden by default) -->
+        <div class="admin-section" id="adminSection" style="display: none;">
+            <div class="admin-header">
+                <h3>⚙️ מצב אדמין</h3>
+                <button class="btn-close-admin" onclick="closeAdmin()">×</button>
+            </div>
+            <div class="input-group">
+                <input type="text" id="nameInput" placeholder="הכניסו שם..." />
+                <button class="btn btn-add" onclick="addName()">
+                    <span>הוסף</span>
+                </button>
+            </div>
+
+            <div class="names-list" id="namesList">
+                <!-- Names will appear here -->
+            </div>
+            <div class="admin-info">
+                סה"כ שמות: <span id="nameCount">0</span>
+            </div>
+        </div>
+
+        <!-- Admin Access Button (small, bottom corner) -->
+        <button class="admin-access-btn" onclick="toggleAdmin()">⚙️</button>
+
+        <button class="btn btn-draw" id="drawBtn" onclick="drawName()" disabled>
+            <span>🎲 הגרל שם!</span>
+        </button>
+
+        <div class="result-section" id="resultSection">
+            <div class="hat-icon">🎩</div>
+        </div>
+    </div>
+
+    <script>
+        let names = ['אלי', 'אילנה', 'חגי', 'דיאנה', 'נהיר', 'מירה', 'ינון', 'איתמר', 'סיגל', 'בני', 'צביה', 'עמליה', 'יואב', 'גולדה'];
+        let isDrawing = false;
+        let adminOpen = false;
+
+        const nameInput = document.getElementById('nameInput');
+        const namesList = document.getElementById('namesList');
+        const drawBtn = document.getElementById('drawBtn');
+        const resultSection = document.getElementById('resultSection');
+        const adminSection = document.getElementById('adminSection');
+        const nameCount = document.getElementById('nameCount');
+
+        // Add name on Enter key
+        nameInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') addName();
+        });
+
+        function toggleAdmin() {
+            adminOpen = !adminOpen;
+            adminSection.style.display = adminOpen ? 'block' : 'none';
+            if (adminOpen) {
+                nameInput.focus();
+            }
+        }
+
+        function closeAdmin() {
+            adminOpen = false;
+            adminSection.style.display = 'none';
+        }
+
+        function addName() {
+            const name = nameInput.value.trim();
+            if (name && !names.includes(name)) {
+                names.push(name);
+                updateNamesList();
+                nameInput.value = '';
+                nameInput.focus();
+                updateDrawButton();
+            }
+        }
+
+        function removeName(name) {
+            names = names.filter(n => n !== name);
+            updateNamesList();
+            updateDrawButton();
+        }
+
+        function updateNamesList() {
+            namesList.innerHTML = names.map(name => `
+                <div class="name-tag">
+                    ${name}
+                    <button class="remove-btn" onclick="removeName('${name}')">×</button>
+                </div>
+            `).join('');
+            nameCount.textContent = names.length;
+        }
+
+        function updateDrawButton() {
+            drawBtn.disabled = names.length === 0;
+        }
+
+        function drawName() {
+            if (isDrawing || names.length === 0) return;
+            
+            isDrawing = true;
+            drawBtn.disabled = true;
+
+            // Show drawing animation
+            resultSection.innerHTML = `
+                <div class="hat-icon">🎩</div>
+                <div class="drawing-animation">מגריל...</div>
+            `;
+
+            // Simulate drawing delay
+            setTimeout(() => {
+                const randomIndex = Math.floor(Math.random() * names.length);
+                const winner = names[randomIndex];
+                
+                resultSection.innerHTML = `
+                    <div class="hat-icon">🎉</div>
+                    <div class="winner-display">${winner}</div>
+                `;
+
+                // Create confetti effect
+                createConfetti();
+
+                // Remove winner from list
+                names.splice(randomIndex, 1);
+                updateNamesList();
+                
+                isDrawing = false;
+                updateDrawButton();
+            }, 1500);
+        }
+
+        function createConfetti() {
+            const colors = ['#ffd369', '#ff6b6b', '#4ecdc4', '#95e1d3'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+        }
+        // Focus on input when page loads
+        window.onload = () => {
+            updateNamesList();
+            updateDrawButton();
+        };
+    </script>
+</body>
+</html>
